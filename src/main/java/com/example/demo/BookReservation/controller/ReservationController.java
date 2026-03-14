@@ -11,11 +11,17 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/reservations")
 public class ReservationController {
 
-    private ReservationService reservationService;
+    private final ReservationService reservationService;
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public void addReservation(@RequestBody ReservationRequestDto reservationRequestDto){
         reservationService.addReservation(reservationRequestDto);
+    }
+
+    @PutMapping("/{id}")
+    @ResponseStatus(HttpStatus.OK)
+    public void approveReservation(@PathVariable Integer id, @RequestParam Integer userId){
+        reservationService.approveReservation(id, userId);
     }
 }

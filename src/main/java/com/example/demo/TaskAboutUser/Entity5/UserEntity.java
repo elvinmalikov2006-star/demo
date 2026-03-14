@@ -1,4 +1,4 @@
-package com.example.demo.Entity5;
+package com.example.demo.TaskAboutUser.Entity5;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

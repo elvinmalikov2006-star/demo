@@ -1,7 +1,7 @@
-package com.example.demo.Controller5;
+package com.example.demo.TaskAboutUser.Controller5;
 
-import com.example.demo.Entity5.UserEntity;
-import com.example.demo.Service5.UserService;
+import com.example.demo.TaskAboutUser.Entity5.UserEntity;
+import com.example.demo.TaskAboutUser.Service5.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;

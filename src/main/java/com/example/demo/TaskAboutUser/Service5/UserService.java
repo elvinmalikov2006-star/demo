@@ -1,7 +1,7 @@
-package com.example.demo.Service5;
+package com.example.demo.TaskAboutUser.Service5;
 
-import com.example.demo.Entity5.UserEntity;
-import com.example.demo.Repository5.UserRepository;
+import com.example.demo.TaskAboutUser.Entity5.UserEntity;
+import com.example.demo.TaskAboutUser.Repository5.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

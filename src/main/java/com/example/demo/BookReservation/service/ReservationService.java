@@ -37,14 +37,16 @@ public class ReservationService {
         reservationRepository.save(ReservationMapper.mapToReservationEntity(reservationRequestDto));
     }
 
+    @Transactional
     public void approveReservation(Integer id, Integer userId){
         var user = fetchUserIfExist(userId);
         if (user.getRoll().equals("ADMIN")){
             var reservation = fetchReservationIfExist(id);
             reservation.setStatus("Approved");
+            reservationRepository.save(reservation);
         }
         else {
-            throw new RuntimeException("You are not admin");
+            throw new YouAreNotAdminException("You are not admin");
         }
 
     }
@@ -52,7 +54,7 @@ public class ReservationService {
     private BookEntity fetchBookIfExist(Integer id){
         var book = bookRepository.findById(id);
         if (book.isEmpty()){
-            throw new BookIsNotFountException("Book is not fount");
+            throw new BookIsNotFountException("Book is not found");
         }
         return book.get();
     }
@@ -60,7 +62,7 @@ public class ReservationService {
     private UserEntity fetchUserIfExist(Integer id){
         var user = userRepository.findById(id);
         if (user.isEmpty()){
-            throw new UserIsNotFountException("User is not fount");
+            throw new UserIsNotFountException("User is not found");
         }
         return user.get();
     }
@@ -68,7 +70,7 @@ public class ReservationService {
     private ReservationEntity fetchReservationIfExist(Integer id){
         var repo = reservationRepository.findById(id);
         if (repo.isEmpty()){
-            throw new ReservationIsNotFountException("Reservation is not fount");
+            throw new ReservationIsNotFountException("Reservation is not found");
         }
         return repo.get();
     }

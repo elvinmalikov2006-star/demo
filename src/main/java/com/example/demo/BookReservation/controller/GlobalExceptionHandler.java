@@ -14,19 +14,19 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(BookIsNotFountException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public ExceptionResponse handler(BookIsNotFountException exception){
-        return new ExceptionResponse(BOOK_NOT_FOUNT_CODE, exception.getMessage());
+        return new ExceptionResponse(BOOK_NOT_FOUND_CODE, exception.getMessage());
     }
 
     @ExceptionHandler(UserIsNotFountException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public ExceptionResponse handler(UserIsNotFountException exception){
-        return new ExceptionResponse(USER_NOT_FOUNT_CODE, exception.getMessage());
+        return new ExceptionResponse(USER_NOT_FOUND_CODE, exception.getMessage());
     }
 
     @ExceptionHandler(ReservationIsNotFountException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public ExceptionResponse handler(ReservationIsNotFountException exception){
-        return new ExceptionResponse(RESERVATION_NOT_FOUNT_CODE, exception.getMessage());
+        return new ExceptionResponse(RESERVATION_NOT_FOUND_CODE, exception.getMessage());
     }
 
     @ExceptionHandler(InsufficientBalanceException.class)
